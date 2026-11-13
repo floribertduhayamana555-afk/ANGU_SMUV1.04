@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un type' : 'Ajouter un type' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="typeForm" class="type-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du type</mat-label>
+      <input matInput formControlName="typeName" required>
+      @if (typeForm.get('typeName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+      @if (typeForm.get('typeName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (typeForm.get('typeName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || typeForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

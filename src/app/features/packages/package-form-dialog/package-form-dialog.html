@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un package' : 'Ajouter un package' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="packageForm" class="package-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du package</mat-label>
+      <input matInput formControlName="packageName" required>
+      @if (packageForm.get('packageName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+      @if (packageForm.get('packageName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (packageForm.get('packageName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || packageForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

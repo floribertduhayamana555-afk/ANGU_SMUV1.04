@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un rôle' : 'Ajouter un rôle' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="roleForm" class="role-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du rôle</mat-label>
+      <input matInput formControlName="roleName" required>
+      @if (roleForm.get('roleName')?.hasError('required')) {
+        <mat-error>Le nom du rôle est requis</mat-error>
+      }
+      @if (roleForm.get('roleName')?.hasError('pattern')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères en majuscules, chiffres ou underscore</mat-error>
+      }
+    </mat-form-field>
+
+    @if (!isEditMode()) {
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <input matInput formControlName="description" required>
+        @if (roleForm.get('description')?.hasError('required')) {
+          <mat-error>La description est requise</mat-error>
+        }
+        @if (roleForm.get('description')?.hasError('pattern')) {
+          <mat-error>La description doit contenir au moins 5 caractères</mat-error>
+        }
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>Permissions</mat-label>
+      <mat-select multiple formControlName="permissions">
+        @for (permission of availablePermissions(); track permission.permissionId) {
+          <mat-option [value]="permission.permissionCode">{{ permission.permissionName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || roleForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

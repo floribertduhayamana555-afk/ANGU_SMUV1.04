@@ -1,0 +1,56 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un médicament' : 'Ajouter un médicament' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="drugForm" class="drug-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du médicament</mat-label>
+      <input matInput formControlName="drugName" required>
+      @if (drugForm.get('drugName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+    </mat-form-field>
+
+
+
+    <mat-form-field appearance="outline">
+      <mat-label>Étagère</mat-label>
+      <mat-select formControlName="shelfCode" required (selectionChange)="onShelfChange($event.value)">
+        @for (shelf of shelves(); track shelf.shelfId) {
+          <mat-option [value]="shelf.shelfCode">{{ shelf.shelfName }}</mat-option>
+        }
+      </mat-select>
+      @if (drugForm.get('shelfCode')?.hasError('required')) {
+        <mat-error>L'étagère est requise</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Dosage</mat-label>
+      <input matInput formControlName="dosage" required>
+      @if (drugForm.get('dosage')?.hasError('required')) {
+        <mat-error>Le dosage est requis</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom générique</mat-label>
+      <input matInput formControlName="genericName" required>
+      @if (drugForm.get('genericName')?.hasError('required')) {
+        <mat-error>Le nom générique est requis</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Groupe de médicament</mat-label>
+      <input matInput formControlName="grpMedicine" required>
+      @if (drugForm.get('grpMedicine')?.hasError('required')) {
+        <mat-error>Le groupe est requis</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || drugForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

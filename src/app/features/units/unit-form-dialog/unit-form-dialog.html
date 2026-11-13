@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier une unité' : 'Ajouter une unité' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="unitForm" class="unit-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom de l'unité</mat-label>
+      <input matInput formControlName="unitName" required>
+      @if (unitForm.get('unitName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+      @if (unitForm.get('unitName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (unitForm.get('unitName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || unitForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,116 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un incident' : 'Ajouter un incident' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="incidentForm" class="incident-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom de l'incident</mat-label>
+      <input matInput formControlName="incidentName" required>
+      @if (incidentForm.get('incidentName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+      @if (incidentForm.get('incidentName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (incidentForm.get('incidentName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Code produit</mat-label>
+      <input matInput formControlName="productCode" required>
+      @if (incidentForm.get('productCode')?.hasError('required')) {
+        <mat-error>Le code produit est requis</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du produit</mat-label>
+      <input matInput formControlName="productName" required>
+      @if (incidentForm.get('productName')?.hasError('required')) {
+        <mat-error>Le nom du produit est requis</mat-error>
+      }
+      @if (incidentForm.get('productName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (incidentForm.get('productName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Quantité</mat-label>
+        <input matInput type="number" formControlName="qty" required>
+        @if (incidentForm.get('qty')?.hasError('required')) {
+          <mat-error>La quantité est requise</mat-error>
+        }
+        @if (incidentForm.get('qty')?.hasError('min')) {
+          <mat-error>La quantité doit être positive</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Prix</mat-label>
+        <input matInput type="number" formControlName="price" required>
+        @if (incidentForm.get('price')?.hasError('required')) {
+          <mat-error>Le prix est requis</mat-error>
+        }
+        @if (incidentForm.get('price')?.hasError('min')) {
+          <mat-error>Le prix doit être positif</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Montant</mat-label>
+        <input matInput type="number" formControlName="amount" required>
+        @if (incidentForm.get('amount')?.hasError('required')) {
+          <mat-error>Le montant est requis</mat-error>
+        }
+        @if (incidentForm.get('amount')?.hasError('min')) {
+          <mat-error>Le montant doit être positif</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Code achat</mat-label>
+      <input matInput formControlName="purchaseCode">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date d'enregistrement</mat-label>
+      <input matInput type="date" formControlName="recordDate" required>
+      @if (incidentForm.get('recordDate')?.hasError('required')) {
+        <mat-error>La date est requise</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Code pharmacie</mat-label>
+      <input matInput formControlName="pharmaCode" required>
+      @if (incidentForm.get('pharmaCode')?.hasError('required')) {
+        <mat-error>Le code pharmacie est requis</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom de la pharmacie</mat-label>
+      <input matInput formControlName="pharmaName" required>
+      @if (incidentForm.get('pharmaName')?.hasError('required')) {
+        <mat-error>Le nom de la pharmacie est requis</mat-error>
+      }
+      @if (incidentForm.get('pharmaName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (incidentForm.get('pharmaName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || incidentForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

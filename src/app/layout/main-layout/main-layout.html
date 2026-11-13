@@ -1,0 +1,11 @@
+<div class="app-container" [class.sidebar-closed]="!sidebarOpen()">
+  <app-sidebar class="sidebar"></app-sidebar>
+
+  <div class="main-content">
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+    <app-footer></app-footer>
+  </div>
+</div>

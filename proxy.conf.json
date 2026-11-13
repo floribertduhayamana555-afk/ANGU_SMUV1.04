@@ -1,0 +1,14 @@
+{
+  "/api/v1/smu/league/purchase": {
+    "target": "http://192.168.1.250:6003",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api": {
+    "target": "http://192.168.1.250:6000",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

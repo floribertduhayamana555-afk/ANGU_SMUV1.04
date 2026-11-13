@@ -1,0 +1,80 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  @media (max-width: 768px) {
+    padding: 0.5rem 0;
+    z-index: 1001;
+  }
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  @media (max-width: 768px) {
+    gap: 0;
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 20px;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+
+  @media (max-width: 768px) {
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+.breadcrumb-item {
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s;
+  opacity: 0.9;
+}
+
+.breadcrumb-item:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.breadcrumb-item.active {
+  color: #ffd700;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.8);
+}

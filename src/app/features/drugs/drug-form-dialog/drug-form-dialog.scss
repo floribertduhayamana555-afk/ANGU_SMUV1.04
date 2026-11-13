@@ -1,0 +1,30 @@
+.drug-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 500px;
+  max-width: 600px;
+  padding: 1rem 0;
+
+  @media (max-width: 768px) {
+    min-width: 350px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    min-width: 300px;
+    gap: 1rem;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-dialog-container {
+  max-width: 90vw !important;
+}
+
+::ng-deep .mat-mdc-dialog-surface {
+  padding: 1.5rem !important;
+}

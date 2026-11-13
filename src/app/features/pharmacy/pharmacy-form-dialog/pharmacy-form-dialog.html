@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier une pharmacie' : 'Ajouter une pharmacie' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="pharmacyForm" class="pharmacy-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom de la pharmacie</mat-label>
+      <input matInput formControlName="pharmacyName" required>
+      @if (pharmacyForm.get('pharmacyName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Surnom</mat-label>
+      <input matInput formControlName="nickname">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Code propriétaire</mat-label>
+      <input matInput formControlName="ownerCode">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du propriétaire</mat-label>
+      <input matInput formControlName="ownerFullname">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Adresse</mat-label>
+      <input matInput formControlName="address">
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>N° Route</mat-label>
+        <input matInput formControlName="routeNo">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>N° Maison</mat-label>
+        <input matInput formControlName="houseNo">
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Téléphone</mat-label>
+      <input matInput formControlName="phoneNo">
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>NIF</mat-label>
+        <input matInput formControlName="nif">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>RC</mat-label>
+        <input matInput formControlName="rc">
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || pharmacyForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

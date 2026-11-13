@@ -1,0 +1,64 @@
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 500px;
+  max-width: 600px;
+  padding: 1rem 0;
+
+  @media (max-width: 768px) {
+    min-width: 350px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    min-width: 300px;
+    gap: 1rem;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.photo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .photo-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #424242;
+  }
+
+  .photo-input {
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #1976d2;
+    }
+  }
+
+  .photo-selected {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+  }
+}
+
+::ng-deep .mat-mdc-dialog-container {
+  max-width: 90vw !important;
+}
+
+::ng-deep .mat-mdc-dialog-surface {
+  padding: 1.5rem !important;
+}

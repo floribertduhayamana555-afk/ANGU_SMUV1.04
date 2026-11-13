@@ -1,0 +1,57 @@
+<div class="family-list-container">
+  <div class="filter-container">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filtrer par nom</mat-label>
+      <input matInput [value]="filterText()" (input)="filterText.set($any($event.target).value)" placeholder="Rechercher une famille...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+    <h3>Liste des Familles</h3>
+    <button mat-raised-button color="primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+      Ajouter
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="paginatedFamilies()" matSort class="mat-elevation-z8">
+      <ng-container matColumnDef="familyName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
+        <td mat-cell *matCellDef="let family">{{ family.familyName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let family">
+          <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="openEditDialog(family)">
+              <mat-icon>edit</mat-icon>
+              <span>Modifier</span>
+            </button>
+            <button mat-menu-item (click)="deleteFamily(family)">
+              <mat-icon>delete</mat-icon>
+              <span>Supprimer</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    @if (paginatedFamilies().length === 0) {
+      <div class="no-data">
+        <mat-icon>inventory_2</mat-icon>
+        <p>Aucune famille trouvée</p>
+      </div>
+    }
+  </div>
+
+    <div class="paginator-wrapper">
+      <mat-paginator [length]="filteredFamilies().length" [pageSize]="pageSize()" [pageSizeOptions]="[5, 10, 25, 100]" showFirstLastButtons></mat-paginator>
+      <button mat-stroked-button (click)="showAll()">Tous</button>
+    </div>
+</div>

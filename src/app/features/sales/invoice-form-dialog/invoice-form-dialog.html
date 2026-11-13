@@ -1,0 +1,86 @@
+<h2 mat-dialog-title>Nouvelle Vente</h2>
+<mat-dialog-content>
+  <form [formGroup]="invoiceForm" class="invoice-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Pharmacie</mat-label>
+        <mat-select formControlName="pharmaCode" required>
+          @for (pharmacy of pharmacies(); track pharmacy.shelfId) {
+            <mat-option [value]="pharmacy.shelfCode">{{ pharmacy.shelfName }}</mat-option>
+          }
+        </mat-select>
+        @if (invoiceForm.get('pharmaCode')?.hasError('required')) {
+          <mat-error>La pharmacie est requise</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput type="date" formControlName="recordDate" required>
+        @if (invoiceForm.get('recordDate')?.hasError('required')) {
+          <mat-error>La date est requise</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="invoice-details-section">
+      <div class="section-header">
+        <h3>Détails de la vente</h3>
+        <button mat-stroked-button type="button" (click)="addInvoiceDetail()">
+          <mat-icon>add</mat-icon>
+          Ajouter un médicament
+        </button>
+      </div>
+
+      <div formArrayName="invoiceDetails" class="details-list">
+        @for (detailGroup of invoiceDetails.controls; track detailGroup; let i = $index) {
+          <div class="detail-row" [formGroupName]="i">
+            <mat-form-field appearance="outline">
+              <mat-label>Médicament</mat-label>
+              <mat-select formControlName="drugCode" required (selectionChange)="onDrugChange(i, $event.value)">
+                @for (drug of drugs(); track drug.drugId) {
+                  <mat-option [value]="drug.drugCode">{{ drug.drugName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Quantité</mat-label>
+              <input matInput type="number" formControlName="qty" min="1" (input)="onDetailChange()" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Prix unitaire</mat-label>
+              <input matInput type="number" formControlName="price" min="0" (input)="onDetailChange()" required>
+            </mat-form-field>
+
+            <button mat-icon-button type="button" color="warn" (click)="removeInvoiceDetail(i)" class="remove-btn">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (invoiceDetails.length === 0) {
+        <p class="no-details">Aucun médicament ajouté</p>
+      }
+    </div>
+
+    <div class="totals-section">
+      <div class="total-item">
+        <span>Quantité totale:</span>
+        <strong>{{ invoiceForm.get('qty')?.value }}</strong>
+      </div>
+      <div class="total-item">
+        <span>Montant total:</span>
+        <strong>{{ invoiceForm.get('amount')?.value }}</strong>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || invoiceForm.invalid || invoiceDetails.length === 0">
+    {{ isSubmitting() ? 'En cours...' : 'Créer' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,190 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un achat' : 'Ajouter un achat' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="purchaseForm" class="purchase-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Numéro de facture</mat-label>
+        <input matInput formControlName="invoiceNumber" required>
+        @if (purchaseForm.get('invoiceNumber')?.hasError('required')) {
+          <mat-error>Le numéro de facture est requis</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Date de facture</mat-label>
+        <input matInput [matDatepicker]="invoiceDatepicker" formControlName="invoiceDate" required>
+        <mat-datepicker-toggle matIconSuffix [for]="invoiceDatepicker"></mat-datepicker-toggle>
+        <mat-datepicker #invoiceDatepicker></mat-datepicker>
+        @if (purchaseForm.get('invoiceDate')?.hasError('required')) {
+          <mat-error>La date de facture est requise</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Fournisseur</mat-label>
+        <mat-select formControlName="supplierCode" required (selectionChange)="onSupplierChange($event.value)">
+          @for (supplier of suppliers(); track supplier.supplierId) {
+            <mat-option [value]="supplier.supplierCode">{{ supplier.supplierName }}</mat-option>
+          }
+        </mat-select>
+        @if (purchaseForm.get('supplierCode')?.hasError('required')) {
+          <mat-error>Le fournisseur est requis</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Pharmacie</mat-label>
+        <mat-select formControlName="pharmaCode" required (selectionChange)="onPharmacyChange($event.value)">
+          @for (pharmacy of pharmacies(); track pharmacy.pharmacyId) {
+            <mat-option [value]="pharmacy.pharmacyCode">{{ pharmacy.pharmacyName }}</mat-option>
+          }
+        </mat-select>
+        @if (purchaseForm.get('pharmaCode')?.hasError('required')) {
+          <mat-error>La pharmacie est requise</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Quantité totale</mat-label>
+        <input matInput type="number" formControlName="qty" required>
+        @if (purchaseForm.get('qty')?.hasError('required')) {
+          <mat-error>La quantité est requise</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Montant total</mat-label>
+        <input matInput type="number" formControlName="amount" required>
+        @if (purchaseForm.get('amount')?.hasError('required')) {
+          <mat-error>Le montant est requis</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date d'enregistrement</mat-label>
+      <input matInput [matDatepicker]="recordDatepicker" formControlName="recordDate" required>
+      <mat-datepicker-toggle matIconSuffix [for]="recordDatepicker"></mat-datepicker-toggle>
+      <mat-datepicker #recordDatepicker></mat-datepicker>
+      @if (purchaseForm.get('recordDate')?.hasError('required')) {
+        <mat-error>La date d'enregistrement est requise</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="purchase-dets-section">
+      <h3>Détails de l'achat</h3>
+      <div formArrayName="createPurchaseDetCommands">
+        @for (detGroup of purchaseDetCommands.controls; track detGroup; let i = $index) {
+          <div class="purchase-det-item" [formGroupName]="i">
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Produit</mat-label>
+                <mat-select formControlName="productCode" required (selectionChange)="onDrugChange($event.value, i)">
+                  @for (drug of drugs(); track drug.drugId) {
+                    <mat-option [value]="drug.drugCode">{{ drug.drugName }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Prix</mat-label>
+                <input matInput type="number" formControlName="price" required>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Quantité</mat-label>
+                <input matInput type="number" formControlName="qty" required>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Expiration</mat-label>
+                <input matInput [matDatepicker]="expirationDatepicker" formControlName="expiration" required (dateChange)="onExpirationDateChange($event, i)">
+                <mat-datepicker-toggle matIconSuffix [for]="expirationDatepicker"></mat-datepicker-toggle>
+                <mat-datepicker #expirationDatepicker></mat-datepicker>
+                <button mat-icon-button matSuffix type="button" (click)="setLastDayOfMonth(i)" matTooltip="Définir au dernier jour du mois sélectionné">
+                  <mat-icon>event_available</mat-icon>
+                </button>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Lot</mat-label>
+                <input matInput formControlName="lot" required>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Famille</mat-label>
+                <mat-select formControlName="familyCode" (selectionChange)="onFamilyChange($event.value, i)">
+                  @for (family of families(); track family.familyId) {
+                    <mat-option [value]="family.familyCode">{{ family.familyName }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Unité</mat-label>
+                <mat-select formControlName="unitCode" (selectionChange)="onUnitChange($event.value, i)">
+                  @for (unit of units(); track unit.unitId) {
+                    <mat-option [value]="unit.unitCode">{{ unit.unitName }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Type</mat-label>
+                <mat-select formControlName="typeCode" (selectionChange)="onTypeChange($event.value, i)">
+                  @for (type of types(); track type.typeId) {
+                    <mat-option [value]="type.typeCode">{{ type.typeName }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Package</mat-label>
+                <mat-select formControlName="packageCode" (selectionChange)="onPackageChange($event.value, i)">
+                  @for (pkg of packages(); track pkg.packageId) {
+                    <mat-option [value]="pkg.packageCode">{{ pkg.packageName }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Dosage</mat-label>
+                <input matInput formControlName="dosage">
+              </mat-form-field>
+
+              <button mat-icon-button color="warn" (click)="removePurchaseDet(i)" type="button">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+      <button mat-stroked-button type="button" (click)="addPurchaseDet()">
+        <mat-icon>add</mat-icon>
+        Ajouter un détail
+      </button>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || purchaseForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

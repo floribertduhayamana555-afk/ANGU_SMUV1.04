@@ -1,0 +1,85 @@
+<div class="drug-list-container">
+
+
+  <div class="filter-container">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filtrer par nom</mat-label>
+      <input matInput [value]="filterText()" (input)="filterText.set($any($event.target).value)" placeholder="Rechercher un médicament...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+    <h3>Liste des Médicaments</h3>
+    <button mat-raised-button color="primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+      Ajouter
+    </button>
+  </div>
+
+
+  <div class="table-container">
+    <table mat-table [dataSource]="paginatedDrugs()" matSort class="mat-elevation-z8">
+      <ng-container matColumnDef="drugName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
+        <td mat-cell *matCellDef="let drug">{{ drug.drugName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="genericName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom Générique</th>
+        <td mat-cell *matCellDef="let drug">{{ drug.genericName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dosage">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Dosage</th>
+        <td mat-cell *matCellDef="let drug">{{ drug.dosage }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="shelfName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Étagère</th>
+        <td mat-cell *matCellDef="let drug">{{ drug.shelfName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="grpMedicine">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Groupe</th>
+        <td mat-cell *matCellDef="let drug">{{ drug.grpMedicine }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Statut</th>
+        <td mat-cell *matCellDef="let drug">
+          <span class="status-badge" [class.active]="drug.status === '01'">
+            {{ drug.status === '01' ? 'Actif' : 'Inactif' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let drug">
+          <button mat-icon-button [matMenuTriggerFor]="actionMenu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #actionMenu>
+            <button mat-menu-item (click)="openEditDialog(drug)">
+              <mat-icon>edit</mat-icon>
+              <span>Modifier</span>
+            </button>
+            <button mat-menu-item (click)="toggleStatus(drug)">
+              <mat-icon>{{ drug.status === '01' ? 'toggle_off' : 'toggle_on' }}</mat-icon>
+              <span>{{ drug.status === '01' ? 'Désactiver' : 'Activer' }}</span>
+            </button>
+<!--            <button mat-menu-item (click)="deleteDrug(drug)" class="delete-item">-->
+<!--              <mat-icon>delete</mat-icon>-->
+<!--              <span>Supprimer</span>-->
+<!--            </button>-->
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <div class="paginator-wrapper">
+      <mat-paginator [pageSizeOptions]="[10, 50, 100]" showFirstLastButtons></mat-paginator>
+      <button mat-stroked-button (click)="showAll()">Tous</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>{{ isEditMode() ? 'Modifier un fournisseur' : 'Ajouter un fournisseur' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="supplierForm" class="supplier-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom du fournisseur</mat-label>
+      <input matInput formControlName="supplierName" required>
+      @if (supplierForm.get('supplierName')?.hasError('required')) {
+        <mat-error>Le nom est requis</mat-error>
+      }
+      @if (supplierForm.get('supplierName')?.hasError('minlength')) {
+        <mat-error>Le nom doit contenir au moins 2 caractères</mat-error>
+      }
+      @if (supplierForm.get('supplierName')?.hasError('maxlength')) {
+        <mat-error>Le nom ne peut pas dépasser 100 caractères</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Surnom</mat-label>
+      <input matInput formControlName="nickname">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Téléphone</mat-label>
+      <input matInput formControlName="phoneNo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>NIF</mat-label>
+      <input matInput formControlName="nif">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>RC</mat-label>
+      <input matInput formControlName="rc">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Adresse</mat-label>
+      <input matInput formControlName="address">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>N° de route</mat-label>
+      <input matInput formControlName="routeNo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>N° de maison</mat-label>
+      <input matInput formControlName="houseNo">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting()">Annuler</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="isSubmitting() || supplierForm.invalid">
+    {{ isSubmitting() ? 'En cours...' : (isEditMode() ? 'Modifier' : 'Ajouter') }}
+  </button>
+</mat-dialog-actions>

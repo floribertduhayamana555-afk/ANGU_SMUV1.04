@@ -1,0 +1,22 @@
+.unit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 400px;
+  max-width: 500px;
+  padding: 1rem 0;
+
+  @media (max-width: 768px) {
+    min-width: 300px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    min-width: 280px;
+    gap: 1rem;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
